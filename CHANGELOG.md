@@ -2,6 +2,10 @@
 
 这里记录 EMAformer 复现仓库的主要变化。日期均为北京时间。
 
+## 2026-12-01
+
+- 22:13 发布 EMAformer 主实验的全部 576 份模型权重，覆盖 288 次训练。52 个压缩包共 87.39 GB，大小和 SHA-256 均已与清单核对，并验证了免登录下载入口。按数据集、预测长度和随机种子可查找对应的压缩包。[下载模型权重](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/emaformer-main288-weights-20261127) · [权重索引](results-summary/main288_weight_download_index.csv)
+
 ## 2026-11-28
 
 - 发布图 1、图 7 的相关系数与变异系数复算结果，以及首个 ETTh1 实验的训练曲线、测试指标、CPU 重放和模型嵌入。补充包附中文说明与逐文件校验值。[补充分析数据](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/emaformer-main288-supplement-20261128)
