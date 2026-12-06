@@ -1,0 +1,135 @@
+name: 验收原始实验备份
+
+on:
+  workflow_dispatch:
+    inputs:
+      phase:
+        description: 验收范围
+        required: true
+        type: choice
+        options:
+          - pilot
+          - full
+      index_asset:
+        description: 对应的备份索引附件名称
+        required: true
+        type: string
+
+concurrency:
+  group: emaformer-original-archive-check
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    name: 读取并校验实验归档
+    if: github.repository == 'zhaopengbo-0702/EMAformer-reproduction' && github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: 取得归档恢复工具
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TOOL_SHA256: d58e18582e69d7bcae05bc835134564041a3023519ac8895d305487b6bd180b0
+        shell: bash
+        run: |
+          set -euo pipefail
+          tool_dir="$RUNNER_TEMP/emaformer-archive-check"
+          install -d "$tool_dir"
+          TOOL_DIR="$tool_dir" python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          from urllib.error import HTTPError
+          from urllib.parse import urlsplit
+          from urllib.request import HTTPRedirectHandler, Request, build_opener
+          from zipfile import ZipFile
+
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+
+          client = build_opener(NoRedirect())
+          api = 'https://api.github.com/repos/' + os.environ['GITHUB_REPOSITORY'] + '/releases/'
+          release_id = 459344454
+          digest = os.environ['TOOL_SHA256']
+          directory = Path(os.environ['TOOL_DIR'])
+          headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+                     'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28',
+                     'User-Agent': 'EMAformer-verify-archive'}
+          def read_api(path):
+              with client.open(Request(api + path, headers=headers), timeout=30) as response:
+                  return json.load(response)
+
+          def tool_archive():
+              release = read_api(str(release_id))
+              if release['id'] != release_id or release['draft'] is not True or release['published_at'] is not None:
+                  raise ValueError('Unexpected backup visibility')
+              page = 1
+              tool = None
+              name = f'emaformer-owner-restore-{digest[:16]}.zip'
+              while tool is None:
+                  rows = read_api(f'{release_id}/assets?per_page=100&page={page}')
+                  tool = next((row for row in rows if row['name'] == name), None)
+                  if tool is None and len(rows) < 100:
+                      raise ValueError('Recovery tool is missing')
+                  page += 1
+              if tool['state'] != 'uploaded' or tool.get('digest') != 'sha256:' + digest or not 0 < tool['size'] < 131072:
+                  raise ValueError('Unexpected recovery tool digest or size')
+              binary = dict(headers, Accept='application/octet-stream')
+              try:
+                  response = client.open(Request(api + f"assets/{tool['id']}", headers=binary), timeout=30)
+              except HTTPError as redirect:
+                  with redirect:
+                      if redirect.code not in (301, 302, 303, 307, 308):
+                          raise ValueError(f'Draft asset API HTTP {redirect.code}') from None
+                      address = redirect.headers['Location']
+                  target = urlsplit(address)
+                  if (target.scheme != 'https' or target.hostname not in ('release-assets.githubusercontent.com',
+                          'objects.githubusercontent.com', 'github-releases.githubusercontent.com')
+                          or target.username or target.password or target.port not in (None, 443)):
+                      raise ValueError('Unexpected download hostname')
+                  response = client.open(Request(address, headers={'Accept-Encoding':'identity'}), timeout=30)
+              with response:
+                  payload = response.read(tool['size'] + 1)
+              if len(payload) != tool['size'] or hashlib.sha256(payload).hexdigest() != digest:
+                  raise ValueError('Recovery tool download differs from its digest')
+              return payload
+
+          try:
+              package = directory / 'tool.zip'
+              package.write_bytes(tool_archive())
+              names = {'README.md', 'requirements.txt', 'emaformer_hybrid_archive.py',
+                       'emaformer_hybrid_workflow_check.py', 'emaformer_public_weight_ranges.py',
+                       'private_release_sync.py', 'release_split_local.py', 'restore_release_archive.py'}
+              with ZipFile(package) as file:
+                  entries = file.infolist()
+                  if {e.filename for e in entries} != names or len(entries) != len(names) or sum(e.file_size for e in entries) > 262144:
+                      raise ValueError('Unexpected files in the recovery package')
+                  for entry in entries:
+                      (directory / entry.filename).write_bytes(file.read(entry))
+          except HTTPError as error:
+              raise SystemExit(f'Draft metadata API HTTP {error.code}') from None
+          except Exception as error:
+              raise SystemExit(f'Recovery tool check stopped ({type(error).__name__}).') from None
+          PY
+      - name: 安装读取工具依赖
+        shell: bash
+        run: |
+          set -euo pipefail
+          tool_dir="$RUNNER_TEMP/emaformer-archive-check"
+          python3 -m venv "$tool_dir/venv"
+          "$tool_dir/venv/bin/python" -m pip install --disable-pip-version-check --quiet -r "$tool_dir/requirements.txt"
+      - name: 读取并校验原始分卷
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PHASE: ${{ inputs.phase }}
+          INDEX_ASSET: ${{ inputs.index_asset }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tool_dir="$RUNNER_TEMP/emaformer-archive-check"
+          "$tool_dir/venv/bin/python" -u "$tool_dir/emaformer_hybrid_workflow_check.py" "$PHASE" "$INDEX_ASSET"
