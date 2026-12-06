@@ -921,7 +921,7 @@
           20965
         ],
         "test": [
-          20965,
+          20967,
           26208
         ]
       },
@@ -933,22 +933,22 @@
         "12": {
           "train": 15617,
           "validation": 5230,
-          "test": 5232
+          "test": 5230
         },
         "24": {
           "train": 15605,
           "validation": 5218,
-          "test": 5220
+          "test": 5218
         },
         "48": {
           "train": 15581,
           "validation": 5194,
-          "test": 5196
+          "test": 5194
         },
         "96": {
           "train": 15533,
           "validation": 5146,
-          "test": 5148
+          "test": 5146
         }
       },
       "split_context": "validation/test loader prepends 96 past observations; prediction target stays within indicated range",
@@ -1008,7 +1008,7 @@
           13593
         ],
         "test": [
-          13593,
+          13594,
           16992
         ]
       },
@@ -1020,22 +1020,22 @@
         "12": {
           "train": 10088,
           "validation": 3387,
-          "test": 3388
+          "test": 3387
         },
         "24": {
           "train": 10076,
           "validation": 3375,
-          "test": 3376
+          "test": 3375
         },
         "48": {
           "train": 10052,
           "validation": 3351,
-          "test": 3352
+          "test": 3351
         },
         "96": {
           "train": 10004,
           "validation": 3303,
-          "test": 3304
+          "test": 3303
         }
       },
       "split_context": "validation/test loader prepends 96 past observations; prediction target stays within indicated range",
@@ -1095,7 +1095,7 @@
           22578
         ],
         "test": [
-          22578,
+          22580,
           28224
         ]
       },
@@ -1107,22 +1107,22 @@
         "12": {
           "train": 16827,
           "validation": 5633,
-          "test": 5635
+          "test": 5633
         },
         "24": {
           "train": 16815,
           "validation": 5621,
-          "test": 5623
+          "test": 5621
         },
         "48": {
           "train": 16791,
           "validation": 5597,
-          "test": 5599
+          "test": 5597
         },
         "96": {
           "train": 16743,
           "validation": 5549,
-          "test": 5551
+          "test": 5549
         }
       },
       "split_context": "validation/test loader prepends 96 past observations; prediction target stays within indicated range",
@@ -1182,7 +1182,7 @@
           14284
         ],
         "test": [
-          14284,
+          14285,
           17856
         ]
       },
@@ -1194,22 +1194,22 @@
         "12": {
           "train": 10606,
           "validation": 3560,
-          "test": 3561
+          "test": 3560
         },
         "24": {
           "train": 10594,
           "validation": 3548,
-          "test": 3549
+          "test": 3548
         },
         "48": {
           "train": 10570,
           "validation": 3524,
-          "test": 3525
+          "test": 3524
         },
         "96": {
           "train": 10522,
           "validation": 3476,
-          "test": 3477
+          "test": 3476
         }
       },
       "split_context": "validation/test loader prepends 96 past observations; prediction target stays within indicated range",
@@ -1230,6 +1230,7 @@
     "No resampling, missing-value fill, normalization, or content transformation was applied during acquisition.",
     "Table6 ETT length describes loader-used extent, not full raw file length.",
     "Window counts are mathematical loader counts before DataLoader drop_last; training/validation drop_last changes batches.",
+    "For PEMS, validation ends at floor(0.6 N) + floor(0.2 N); testing starts at N - floor(0.2 N). These bounds can leave one or two rows outside both target splits.",
     "Source hashes establish downloaded file identity; no independent author-published checksums were available for comparison.",
     "Public archive officialness is supported by EMAformer README link, not only its iTransformer filename."
   ]

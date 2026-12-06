@@ -8,8 +8,22 @@
 | ECL 用电量输入文件 | [下载用电量数据](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/emaformer-ecl-data-20261127) |
 | 576 份预测样本 | 每份包含前 16 个测试窗口的预测值，压缩包约 1.48 GB。[下载预测样本](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/emaformer-main288-predictions-20261127) |
 | 576 份模型权重 | 每次训练对应两份权重，共 52 个可单独解压的压缩包，约 87.39 GB。[模型权重发布页](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/emaformer-main288-weights-20261127)（已公开，可免登录下载） · [按数据集和随机种子查找权重](../results-summary/main288_weight_download_index.csv) |
+| 补充分析 | 图 1 和图 7 的复算结果，以及首个 ETTh1 实验的训练曲线、模型嵌入和 CPU 重放。 [下载补充分析](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/emaformer-main288-supplement-20261128) |
 
-每个下载页面提供附件字节数和 SHA-256 校验值。预测样本和模型权重的压缩包内附索引，记录数据集、预测长度、随机种子和权重类型。训练中保存的预测样本来自前 16 个测试窗口，测试真值可用下方列出的原始输入数据按相同划分重建。
+每个下载页面提供附件字节数和 SHA-256 校验值。预测样本和模型权重的压缩包内附索引，记录数据集、预测长度、随机种子和权重类型。
+
+训练指标可直接用来看复现效果。模型权重是保存下来的模型参数，加载后可以做新的预测。预测样本是模型已经算好的结果，每份包含前 16 个测试窗口。完整的实验文件可按归档说明恢复。 [原始归档恢复说明](archive-recovery.md)
+
+## 取回预测样本对应的实测值
+
+按下文取得对应的实验输入文件，放到 `EMAformer/dataset/`。从仓库根目录运行以下命令，即可重建 ETTh1 在预测长度 96 时前 16 个测试窗口的实测值。
+
+```bash
+python -m pip install numpy pandas scikit-learn
+python tools/rebuild_prediction_truth.py ETTh1 96 --output ETTh1_96_true.npy
+```
+
+输出采用与预测文件一致的标准化单位和数组形状，可直接与相同数据集、预测长度的 `release.npy` 或 `best-validation.npy` 配对，同一组条件下的实测值不随随机种子或权重类型改变。把示例中的数据集名和预测长度换成你要查看的组合。脚本根据实验数据直接计算实测值，无需重新训练。输入文件必须与清单中的哈希一致。使用其他格式的备用文件时，请从作者原始数据包另行取得对应输入。
 
 ## 训练输入文件
 

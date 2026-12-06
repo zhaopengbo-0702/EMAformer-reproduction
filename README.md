@@ -20,11 +20,15 @@
 
 ## 公开下载实验数据
 
-训练指标、数值日志、ETT、Weather 和 ECL 输入文件均可免登录下载。预测样本和模型权重的下载入口也在同一份说明中更新。[中文数据下载说明](docs/data-availability.md)
+复现结果、训练数值记录、预测样本、模型权重和补充分析均可免登录下载。下载页列出 12 个数据集的来源，其中 6 份输入可在 GitHub 直接下载。 [中文数据下载说明](docs/data-availability.md)
 
-## 下载原始实验归档
+模型权重就是训练好之后保存下来的参数。想看这次预测得准不准，可以直接看结果表。要用训练好的模型跑预测，可以按数据集、预测长度和随机种子下载对应权重。 [按条件查找权重](results-summary/main288_weight_download_index.csv)
 
-原始实验归档通过 GitHub 草稿版分批上传。全量归档有 25 卷、共约 94.59 GB，包含模型权重、运行日志、预测样本和实验配置。25 卷及其中 5,727 个文件均已通过本地 SHA-256 校验。登录仓库所有者账号后可在草稿中查看已上传的分片和备份索引。[归档草稿](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/untagged-cdc84517e84231fb16f5) · [下载与恢复说明](docs/archive-recovery.md)
+## 恢复原始实验归档
+
+原始实验归档用于恢复当时的实验文件，共 25 卷、约 94.59 GB。它保留了权重、带实测值的预测样本、详细日志、环境依赖和运行记录。
+
+归档包含平台运行记录和来源条款尚未确认的第三方文件。仓库所有者登录后可从 GitHub 草稿恢复。已上传的范围以备份索引和回读记录为准。 [归档草稿](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/untagged-cdc84517e84231fb16f5) · [下载与恢复说明](docs/archive-recovery.md)
 
 ## 重新运行实验
 

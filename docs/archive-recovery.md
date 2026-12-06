@@ -1,8 +1,8 @@
 # EMAformer 实验归档与恢复
 
-主实验共 288 次训练。公开资料可以直接在仓库查看，大文件的下载和校验步骤见下文。[仓库首页](../README.md) · [复现报告](../复现报告.md) · [逐种子指标](../results-summary/main288_per_seed_metrics.csv) · [表 1](../results-summary/Table1_EMAformer_horizon_average.csv) · [表 5](../results-summary/Table5_EMAformer_per_horizon.csv)
+主实验共 288 次训练。复现报告和逐种子指标可以直接查看。需要使用训练好的模型时，可按数据集、预测长度和随机种子下载对应权重。 [复现报告](../复现报告.md) · [逐种子指标](../results-summary/main288_per_seed_metrics.csv) · [中文数据下载说明](data-availability.md)
 
-**原始归档的访问方式**。登录仓库所有者账号后，可查看草稿归档和已上传的附件。附件的完整性以备份索引及校验记录为准。[归档草稿](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/untagged-cdc84517e84231fb16f5)
+原始归档含平台运行记录和部分第三方文件，保存在 GitHub 草稿中。仓库所有者登录后可查看已上传的附件。完整性以备份索引及回读记录为准。[归档草稿](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/untagged-cdc84517e84231fb16f5)
 
 ## 归档结构
 
@@ -22,7 +22,7 @@ fd048a8b7e4559ab847210e36e9af55250824aa99cd1fb3869f7f3cff84c7d0b
 
 登录仓库所有者的 GitHub 账号，打开归档草稿，在附件列表中找到指向本仓库的备份索引。下面命令中的索引展示如何校验已上传的分卷。历史索引 `backup_index_8cb5a628ae19a770.json` 记录迁移前的仓库。[归档草稿](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/untagged-cdc84517e84231fb16f5)
 
-从仓库根目录运行以下命令，将索引文件名换成当前草稿附件列表中的文件名。每卷需通过全部分片及整卷校验。校验模式只读取归档数据。需要保存恢复后的 TAR 时，将 `--verify-only` 换成 `--destination restored-archives`。
+从仓库根目录运行以下命令。恢复程序会通过本机 Git 凭据管理器读取已有的仓库凭据。示例使用含第 001 卷的索引。恢复其他卷时，请选用包含所需分卷的备份索引。每卷需通过全部分片及整卷校验。校验模式只读取归档数据。需要保存恢复后的 TAR 时，将 `--verify-only` 换成 `--destination restored-archives`。`--volume` 可以重复指定。
 
     python -m pip install requests
     python tools/archive/restore_release_archive.py --index-asset backup_index_7927a2e913664ac2.json --volume main288_001.tar --verify-only
@@ -34,11 +34,11 @@ fd048a8b7e4559ab847210e36e9af55250824aa99cd1fb3869f7f3cff84c7d0b
 1. 从有权限访问的附件中取得原始导出清单、与本次恢复对应的备份索引及所有片段。先核对清单整体 SHA-256，再核对备份索引中绑定的 `manifest_sha256`；对索引自身使用随附回执或独立可信记录中的 SHA-256。缺片、清单不符或状态不完整时停止，不补零或跳过。
 2. 按索引 `volume_order` 查找每卷，在 `local_split_index.volumes` 中匹配同名记录。只接受 `status=complete` 的卷；按该卷 `parts` 数组顺序逐片处理。核对 `number` 连续、首片 `offset=0`、后续偏移等于此前字节数之和，再核对每片大小与 SHA-256。默认附件名与片段 `name` 相同；其他分片规格应使用备份索引 `remote_parts` 对应的实际附件名，不能按网页显示顺序猜测。
 3. 将已验证片段以二进制模式依次写入新的临时 TAR，不插入换行，不解压单片。拼接后核对整卷字节数和 SHA-256，同时要求与片段索引及原始导出清单的同名卷一致；通过后才将临时文件改名为 `main288_XXX.tar`。保留原片段，直至后续验收完成。
-4. 将恢复的 25 个 TAR 和清单放在同一目录，使用随附 `verify_volumes.py` 先验卷哈希，再逐成员验大小与哈希并安全解包。示例使用任意本地新目录，不依赖原部署路径：
+4. 将草稿附件 `export_manifest_fd048a8b7e4559ab8.json` 下载并保存为 `restored-archives/export_manifest.json`，与恢复的 25 个 TAR 放在同一目录。使用仓库里的 `tools/archive/verify_volumes.py` 核对卷和卷内文件，再解包到新目录。
 
 ```bash
-python verify_volumes.py --manifest export_manifest.json --verify-only
-python verify_volumes.py --manifest export_manifest.json \
+python tools/archive/verify_volumes.py --manifest restored-archives/export_manifest.json --verify-only
+python tools/archive/verify_volumes.py --manifest restored-archives/export_manifest.json \
   --destination restored --strip-emaformer-prefix
 ```
 

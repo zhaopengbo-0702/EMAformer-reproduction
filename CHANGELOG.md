@@ -2,6 +2,12 @@
 
 这里记录 EMAformer 复现仓库的主要变化。日期均为北京时间。
 
+## 2026-12-06
+
+- 新增按主实验划分重建预测样本实测值的脚本。选择随机种子 2023，逐项核对 12 个数据集、每个数据集 4 种预测长度和两种权重对应的 96 份样本，重建值均与原始记录一致。[重建步骤](docs/data-availability.md#取回预测样本对应的实测值)
+- 修正四个 PEMS 数据集的测试划分起点与窗口数统计，和训练时采用的划分一致。
+- 补充[中文数据下载说明](docs/data-availability.md)和[原始归档恢复说明](docs/archive-recovery.md)，收录存档校验与解包工具。
+
 ## 2026-12-01
 
 - 22:13 发布 EMAformer 主实验的全部 576 份模型权重，覆盖 288 次训练。52 个压缩包共 87.39 GB，大小和 SHA-256 均已与清单核对，并验证了免登录下载入口。按数据集、预测长度和随机种子可查找对应的压缩包。[下载模型权重](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/emaformer-main288-weights-20261127) · [权重索引](results-summary/main288_weight_download_index.csv)
