@@ -32,7 +32,7 @@ jobs:
       - name: 取得归档恢复工具
         env:
           GH_TOKEN: ${{ github.token }}
-          TOOL_SHA256: d58e18582e69d7bcae05bc835134564041a3023519ac8895d305487b6bd180b0
+          TOOL_SHA256: 536d061d7783cbcdc8900fe84849f7b74769f87380b3c8c97cd5930065f1c954
         shell: bash
         run: |
           set -euo pipefail
