@@ -4,6 +4,8 @@
 
 原始归档用于恢复当时的实验文件。平台运行记录、部分第三方文件及恢复索引由仓库所有者从 GitHub 草稿获取。2026-12-14 已上传覆盖 25 卷的完整索引及所需附件，并启动逐卷读回验收。 [归档草稿（需登录）](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/untagged-cdc84517e84231fb16f5) · [GitHub 验收记录](https://github.com/zhaopengbo-0702/EMAformer-reproduction/actions/runs/49222846201)
 
+运行参数、依赖版本和部分数据集的实测样本可直接从公开补充包取得。 [运行记录与实测样本](data-availability.md#取回预测样本对应的实测值)
+
 ## 归档结构
 
 主导出清单包含 `main288_001.tar` 至 `main288_025.tar`，共 25 个独立、未压缩的 TAR，包含 5,727 个文件，合计 94,589,265,920 字节（约 88.09 GiB）。归档保存源码、配置、数据、离线安装包、主实验指标、两套模型权重、预测样本及运行记录。需要重建环境时，可使用对应的安装包和[依赖锁文件](../datasets/wheelhouse_linux/requirements-linux-cp310.lock)。相同内容的本机补充材料以独立补充包和 SHA 索引关联，避免重复保存。
@@ -19,7 +21,9 @@
 | --- | --- |
 | `export_manifest_fd048a8b7e4559ab.json` | `fd048a8b7e4559ab847210e36e9af55250824aa99cd1fb3869f7f3cff84c7d0b` |
 | `hybrid_index_15f984b63f5d212e.json` | `15f984b63f5d212e3b272c6a019bc9f8e88d3d0b697ea23cdf2a03b687e36567` |
-| `emaformer-owner-restore-b48bb48a333e8269.zip` | `b48bb48a333e826982be31a121b25cd2180ae0394ecbfbcd6dbb77569a50e53a` |
+| `emaformer-owner-restore-c626153d72e264ea.zip` | `c626153d72e264ea8e035375da6335f78da20887d785fec7b64811aeb10da364` |
+
+新版工具包修正了中文指南中的导出清单文件名，恢复程序和依赖与 GitHub 验收使用的 `emaformer-owner-restore-b48bb48a333e8269.zip` 一致。
 
 ## 从 GitHub 验证分卷
 

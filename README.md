@@ -20,9 +20,11 @@
 
 ## 公开下载实验数据
 
-复现结果、训练数值记录、预测样本、模型权重和补充分析均可免登录下载。下载页列出 12 个数据集的来源，其中 6 份输入可在 GitHub 直接下载。 [中文数据下载说明](docs/data-availability.md)
+复现结果、训练数值记录、运行参数、预测样本、模型权重和补充分析均可免登录下载。下载页列出 12 个数据集的来源，其中 6 份输入可在 GitHub 直接下载。 [中文数据下载说明](docs/data-availability.md)
 
 模型权重就是训练好之后保存下来的参数。想看这次预测得准不准，可以直接看结果表。要用训练好的模型跑预测，可以按数据集、预测长度和随机种子下载对应权重。 [按条件查找权重](results-summary/main288_weight_download_index.csv)
+
+补充包包含 288 次训练的实际参数，以及 ECL 和 Weather 的实测样本和预测对照图。 [下载运行记录与预测对照资料](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/emaformer-main288-records-20261214)
 
 ## 恢复原始实验归档
 

@@ -4,6 +4,9 @@
 
 ## 2026-12-14
 
+- 发布 288 次训练的实际参数、44 项已安装依赖的版本，以及 ECL 和 Weather 的 8 组实测样本与 87 张去重预测对照图。已免登录读回附件并核对 SHA-256。 [下载运行记录与预测对照资料](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/emaformer-main288-records-20261214) · [文件校验与配对说明](docs/data-availability.md#取回预测样本对应的实测值)
+- 公开 Traffic 在预测长度 192、种子 2026 时第 1 次中断训练保存的权重，已免登录读回并核对 SHA-256。 [下载中断权重](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/emaformer-traffic-interrupted-checkpoint-20261214)
+- 补充与实验文件一致的四份 PEMS 直达链接，以及 Monash 的 Solar 和 Traffic 数据来源。 [PEMS 下载与校验](docs/data-availability.md#免登录下载-pems-原文件)
 - 上传覆盖 25 卷的完整恢复索引及补包，并启动 GitHub 整卷回读验收。恢复工具使用草稿分片、压缩补包和公开的权重、预测样本重建原卷。 [原始归档恢复说明](docs/archive-recovery.md) · [GitHub 验收记录](https://github.com/zhaopengbo-0702/EMAformer-reproduction/actions/runs/49222846201)
 - 新增中文暂缓分支清单，列明扩展实验、比较基线和待补的分析证据。 [暂缓分支清单](docs/deferred-experiments.md)
 
