@@ -1,6 +1,6 @@
 # 主实验288次收尾
 
-本目录按用户2026-11-23最新范围，仅验收主实验288次；不启动训练、不运行534次扩展或比较基线。原冻结代码、manifest、extensions保持不变。
+本目录提供 288 次 EMAformer 主实验的验收与结果汇总工具。 [已验收结果](../复现报告.md)
 
 用独立入口从完整结果树严格核验并生成EMAformer列的Table1/5、release与best-validation比较、参考差值和备份状态：
 
@@ -29,4 +29,4 @@ local-results明确声明是本地下载副本；不要在云上把同NFS目录�
 
 输出：`strict_aggregate.json`、`Table5_EMAformer_per_horizon.csv`（48配置×两角色）、`Table1_EMAformer_horizon_average.csv`（12数据集×两角色）、`release_vs_best.csv`、`acceptance.json`及`report.md`。paper_reference、measured、difference分字段，population/sampleSD同时保留，因为论文未披露ddof；按每个seed先跨四H平均，再统计Table1的六seedSD，不能用四H波动代替seedSD。
 
-只有288唯一run全部核验、两角色Table5每48配置齐6seed、Table1每12数据集齐6seed、以及本地下载副本288run完整验签，才能标记主实验收尾完成。报告仍明确“主实验复现，未覆盖全文”，不要求扩展/基线训练作为本次验收条件。
+只有288唯一run全部核验、两角色Table5每48配置齐6seed、Table1每12数据集齐6seed、以及本地下载副本288run完整验签，才能标记主实验收尾完成。排名比较采用论文发表的基线参考值。

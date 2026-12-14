@@ -126,7 +126,7 @@ def main():
         "paired_role_comparisons": len(paired), "local_backup": backup,
         "main_closeout_complete": result["verified_training_runs"] == 288 and complete_table5 and complete_table1 and backup["selected_output_fully_backed_up"],
         "full_paper_reproduction_claim": False,
-        "approved_scope": "Main288 only. Branches and comparison baselines remain checklist; no additional training requested.",
+        "approved_scope": "288 EMAformer runs for the multivariate forecasting benchmark.",
         "reference_sha256": sha256(args.reference), "manifest_sha256": sha256(args.manifest),
         "limitations": ["Published values are rounded, SD convention and original seed identities undisclosed.",
                         "Release retains upstream final-weight behavior; best-validation is separately reported.",
@@ -141,7 +141,6 @@ def main():
               f"已声明本地结果目录去重验签 {backup['verified_unique_runs']}/288 次。",
               f"主实验收尾完成：{acceptance['main_closeout_complete']}。", "",
               "本报告仅涵盖EMAformer主表六seed；release与best分列，未齐六次不填SD。",
-              "534次作者变体与独立比较基线仅保留待办清单，不执行。不能称全文复现。",
               "论文数值只列为published_reference，并未填入实测单元格。"]
     (args.destination / "report.md").write_text("\n".join(report) + "\n", encoding="utf-8")
     print(json.dumps({"verified_main_runs": result["verified_training_runs"], "local_backup_runs": backup["verified_unique_runs"],

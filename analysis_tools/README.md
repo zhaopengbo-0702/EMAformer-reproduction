@@ -18,7 +18,7 @@ python analysis_tools/aggregate.py \
 - Fig3必须同seed下8组合×4H完整；ETT/PEMS还需四个数据集均完整。full六seed均值不会和单seed消融混比。归一化使用`(max MAE - MAE)/(max-min)`；token_only若不是最差会明确标记，而不强放中心。
 - 论文参考值仅独立存在`published_reference_not_measured`，不补填缺失实测单元。
 
-2026-11-22对当前本地空结果目录运行：**0个已验证训练、822 pending、0个可绘制完整雷达组**。这不代表论文预测实验已复现。
+288 次验收通过的主实验有 576 条权重指标记录。首个 ETTh1 实验的训练曲线、嵌入和注意力诊断已随补充包发布。 [公开结果](../results-summary/main288_per_seed_metrics.csv) · [补充分析下载](../docs/data-availability.md)
 
 ## checkpoint逐一分析
 
@@ -65,7 +65,7 @@ python analysis_tools/tsne.py \
   --destination /persistent/analysis/EXACT-best-tsne --seed 0
 ```
 
-先再验证completion/checkpoint/嵌入hash，CPU2线程，确定性取前最多1024点，上限2048；PCA最多50维后tSNE，seed0、1000步、init=pca、learning_rate=auto、perplexity=min(30,n-1)。这些是冻结的本次选择，论文没有给，不能要求逐像素一致。输出坐标/源index与sklearn版本。当前只输出可复查坐标，不伪造尚未训练的embedding散点。
+先再验证completion/checkpoint/嵌入hash，CPU2线程，确定性取前最多1024点，上限2048；PCA最多50维后tSNE，seed0、1000步、init=pca、learning_rate=auto、perplexity=min(30,n-1)。这些是冻结的本次选择，论文没有给，不能要求逐像素一致。输出坐标/源index与sklearn版本，便于检查绘图数据。
 
 ## Fig8：只聚合真实记录，绝不为了测量重训
 
@@ -94,4 +94,4 @@ python analysis_tools/plots.py --aggregate outputs/verified_analysis.json \
 python -m unittest discover -s analysis_tools -p 'test_*.py' -v
 ```
 
-7项有意义的合成fixture检查覆盖零结果不得填值、artifact损坏拒绝、缺seed不报SD、准确六seed/双checkpoint分离、重复seed与缺消融拒绝、effective配置漂移无法组成六seed组，以及torch2.0/支持mmap的安全loader签名适配（无weights_only或safe加载失败时拒绝，绝不不安全回退）。合成fixture仅在临时目录中，不是论文训练结果。当前没有真实已完成checkpoint，所以checkpoint/tSNE/熵功能只完成编译和协议检查，**未宣称完成真实checkpoint端到端验证**。
+7项有意义的合成fixture检查覆盖零结果不得填值、artifact损坏拒绝、缺seed不报SD、准确六seed/双checkpoint分离、重复seed与缺消融拒绝、effective配置漂移无法组成六seed组，以及torch2.0/支持mmap的安全loader签名适配（无weights_only或safe加载失败时拒绝，绝不不安全回退）。合成fixture仅在临时目录中，不是论文训练结果。真实权重的 CPU 重放和诊断结果见[主实验报告](../复现报告.md)。

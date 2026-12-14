@@ -2,12 +2,9 @@
 
 本目录不修改 `EMAformer/` 官方检出。代码哈希、运行配置和机器结果保存在输出目录；每次运行使用按哈希冻结的源码副本。没有任何云任务创建或多卡申请代码。
 
-## 范围
+## 主实验配置
 
-- `manifest_released.json`：逐字解析官方脚本，支持嵌套 `for`，不执行 shell。官方 active 命令为 main 52、boost 48、lookback 38。Exchange 的 4 个脚本是论文之外的额外数据集，归入 `upstream_extra_exchange`。论文 main 48 配置各 6 seeds，其他脚本单 seed，共 378 次。
-- `manifest_paper_owned.json`：论文作者方法及其变体，共 822 次训练。包括 main 48×6、7种新增消融×48、迁移108、MLP32、MeanInput16、另一个周期32、另5种历史长度×2数据集。比较基线独立重跑与checkpoint分析不在此训练清单。
-- 六个 seeds 为本次自主选定 `2023..2028`。论文披露六个但未给编号；其他研究重复次数未披露。本清单对非main取一个 seed 2023，不能冒称论文完整原协议。
-- 构造变体的精确定义与论文歧义见 `reproduction_extensions/README.md` 与 `outputs/paper_experiment_inventory.md`。
+用 [`manifest_paper_owned.json`](manifest_paper_owned.json) 的 `multivariate_forecasting` 组复跑主实验。该组覆盖 12 个数据集、4 种预测长度和 6 个随机种子，共 288 次训练。论文报告了 6 次重复，本次使用种子 `2023..2028`。每次训练的实际配置可从 GitHub 的运行记录取得。 [运行记录下载](../docs/data-availability.md)
 
 ## 生成与自检
 
@@ -17,7 +14,7 @@ python reproduction/full_manifest.py --repo EMAformer --output reproduction/mani
 python -m unittest discover -s reproduction -p 'test_*.py' -v
 ```
 
-这9个测试检查嵌套循环与注释展开、拒绝未知shell语法、主矩阵与822清单计数、跨进程排他锁与child独立持锁、resume验证身份/数值/文件哈希、unequal batch流式指标数值及zero-target处理。未执行训练，不能代替GPU smoke。
+这9个测试检查嵌套循环与注释展开、拒绝未知shell语法、运行清单计数、跨进程排他锁与child独立持锁、resume验证身份/数值/文件哈希、unequal batch流式指标数值及zero-target处理。未执行训练，不能代替GPU smoke。
 
 ## 执行
 
@@ -31,17 +28,6 @@ python -u reproduction/run_queue.py \
   --repo EMAformer --data-root /your/persistent/dataset \
   --output /your/persistent/emaformer-results \
   --mode dual --evaluation streaming --groups multivariate_forecasting
-```
-
-执行全部作者方法训练矩阵：
-
-```bash
-python -u reproduction/run_queue.py \
-  --manifest reproduction/manifest_paper_owned.json \
-  --repo EMAformer --data-root /your/persistent/dataset \
-  --output /your/persistent/emaformer-results \
-  --mode dual --evaluation streaming \
-  --groups multivariate_forecasting armor_ablation transfer_original transfer_inverted transfer_armor mlp_backbone mean_input alternative_period lookback_emaformer
 ```
 
 可用 `--seeds 2023`、`--ids RUN_ID`、`--max-runs 1` 选择正式配置的小范围检查；不降低epoch的检查属于实际完整训练，不是另造的smoke结果。默认遇错即停，查看对应 `train.log`。只有明确要继续后续独立配置才使用 `--continue-on-error`。
@@ -76,4 +62,4 @@ python reproduction/summarize.py --manifest reproduction/manifest_paper_owned.js
 
 ## 当前实现限制
 
-`--evaluation original` 会累积全部prediction/target到RAM，Traffic长H需要很大主机内存，资源不足时失败并保留日志。原版测试PDF已在每次绘制后close防止figure泄漏；streaming路径只存一张sample。注意力熵、CoV、tSNE、资源图、对照基线需独立脚本/材料完成，822次作者训练本身也不等于全文交付完成。
+`--evaluation original` 会累积全部prediction/target到RAM，Traffic长H需要很大主机内存，资源不足时失败并保留日志。原版测试PDF已在每次绘制后close防止figure泄漏；streaming路径只存一张sample。

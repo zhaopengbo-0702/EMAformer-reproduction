@@ -4,13 +4,13 @@
 
 ## 2026-12-14
 
+- 整理仓库首页、中文复现报告和运行说明，集中展示 288 次主实验的验收结果、模型权重、数据和归档恢复入口。 [复现报告](复现报告.md) · [公开数据下载](docs/data-availability.md)
 - 扩充中文复现报告，说明两种权重的产生方式、下载和校验方法，加入 ETTh1 的 CPU 预测示例。原始归档部分补齐内容、权限、恢复步骤、所需空间和验收证据。 [模型权重与使用示例](复现报告.md#7-模型权重是什么怎么用) · [原始归档与恢复](复现报告.md#8-原始归档是什么怎么恢复)
 - 发布 288 次训练的实际参数、44 项已安装依赖的版本，以及 ECL 和 Weather 的 8 组实测样本与 87 张去重预测对照图。已免登录读回附件并核对 SHA-256。 [下载运行记录与预测对照资料](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/emaformer-main288-records-20261214) · [文件校验与配对说明](docs/data-availability.md#取回预测样本对应的实测值)
 - 公开 Traffic 在预测长度 192、种子 2026 时第 1 次中断训练的权重、训练日志和每轮资源记录。均已免登录完整读回并核对 SHA-256。 [发布页](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/emaformer-traffic-interrupted-checkpoint-20261214) · [下载中断日志](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/download/emaformer-traffic-interrupted-checkpoint-20261214/traffic-192-seed2026-attempt001-records.zip)
 - 补充与实验文件一致的四份 PEMS 和四份 ETT 直达链接。核对 LSTNet、Monash 的 Solar 和 Traffic 测量数值并记录格式差异。 [数据下载与校验](docs/data-availability.md#免登录下载-ett-原文件)
 - 14:46:30 完成 GitHub 全量读回验收。25 卷共 94,589,265,920 字节，逐卷校验大小和 SHA-256 均与原件一致。仓库所有者可使用草稿分片、补包和公开权重、预测样本恢复归档。 [原始归档恢复说明](docs/archive-recovery.md) · [GitHub 验收记录](https://github.com/zhaopengbo-0702/EMAformer-reproduction/actions/runs/49222846201)
 - 在完整归档草稿补存 2026-11-26 本地验收版复现报告和更新中文指南后的恢复工具。两份附件均已完整读回并核对 SHA-256。 [附件名称与校验值](docs/archive-recovery.md#归档结构)
-- 新增中文暂缓分支清单，列明扩展实验、比较基线和待补的分析证据。 [暂缓分支清单](docs/deferred-experiments.md)
 
 ## 2026-12-06
 
@@ -25,7 +25,6 @@
 ## 2026-11-28
 
 - 发布图 1、图 7 的相关系数与变异系数复算结果，以及首个 ETTh1 实验的训练曲线、测试指标、CPU 重放和模型嵌入。补充包附中文说明与逐文件校验值。[补充分析数据](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/emaformer-main288-supplement-20261128)
-- 截至当日，576 份模型权重已打包为 52 个可独立解压的 ZIP，正在上传。25 卷原始归档另行备份，访问方式见恢复说明。[权重下载说明](docs/data-availability.md) · [原始归档恢复说明](docs/archive-recovery.md)
 
 ## 2026-11-27
 
@@ -36,7 +35,7 @@
 ## 2026-11-26
 
 - 提交 288 次主实验的本地验收结果。25 卷原始归档共 5,727 个文件，已通过本地校验。[本地验收回执](results-summary/local-main288-acceptance.json)
-- 发布表 1、表 5 的 EMAformer 结果、逐种子指标和两类权重的对照，并汇总尚未开展的分支实验。[复现报告](复现报告.md)
+- 发布表 1、表 5 的 EMAformer 结果、逐种子指标和两类权重的对照。[复现报告](复现报告.md)
 
 ## 2026-11-24
 
