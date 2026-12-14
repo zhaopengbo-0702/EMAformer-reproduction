@@ -20,11 +20,17 @@
 
 ## 公开下载实验数据
 
-复现结果、训练数值记录、运行参数、预测样本、模型权重和补充分析均可免登录下载。下载页列出全部 12 个数据集的来源。本仓库直接提供 6 份输入，另附 4 份与实验原件一致的 PEMS 下载链接。 [中文数据下载说明](docs/data-availability.md)
+复现结果、冻结源码、训练数值记录、运行参数、预测样本、模型权重和补充分析均可免登录下载。下载页列出全部 12 个数据集的来源。本仓库直接提供 7 份训练输入。四份 PeMS 的精确输入提供固定版本直达链接，Solar 的精确输入由论文作者提供。 [中文数据下载说明](docs/data-availability.md)
 
 模型权重就是训练好之后保存下来的参数。想看这次预测得准不准，可以直接看结果表。要用训练好的模型跑预测，可以按数据集、预测长度和随机种子下载对应权重。 [两种权重的区别和 CPU 示例](复现报告.md#7-模型权重是什么怎么用) · [按条件查找权重](results-summary/main288_weight_download_index.csv)
 
-补充包包含 288 次训练的实际参数，以及 ECL 和 Weather 的实测样本和预测对照图。Traffic 第 1 次中断训练的权重和日志也可单独下载。 [下载运行记录与预测对照资料](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/emaformer-main288-records-20261214) · [Traffic 中断记录](docs/data-availability.md#traffic-中断尝试的模型权重)
+主实验冻结源码、2,582 条逐轮学习率和 480 张预测图集中在同一下载页。 [源码、学习率与预测图](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/emaformer-main288-artifacts-20261214)
+
+运行记录包包含 288 次训练的实际参数，以及 ECL 和 Weather 的实测样本和预测对照图。另有四套 PeMS 的 192 张对照图和 16 份实测样本。 [下载运行记录](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/emaformer-main288-records-20261214) · [PeMS 预测与实测对照](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/emaformer-pems-reference-20261214)
+
+Traffic 第一次训练尝试的权重和日志单独存档。 [Traffic 中断记录](docs/data-availability.md#traffic-中断尝试的模型权重)
+
+源码行为、论文对照模型的公开配置和 11 项 CPU 模型检查也有独立记录。 [技术核验资料](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/emaformer-main288-technical-checks-20261214)
 
 ## 恢复原始实验归档
 

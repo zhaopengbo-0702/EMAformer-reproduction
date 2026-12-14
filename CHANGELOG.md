@@ -4,6 +4,10 @@
 
 ## 2026-12-14
 
+- 公开源码核对、基线来源与配置、TQNet 汇总数值核对及 11 项 CPU 模型检查。 [下载技术核验包](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/emaformer-main288-technical-checks-20261214)
+- 发布与正式训练输入逐字节一致的 Traffic CSV，附 Monash 数据署名、许可、格式转换脚本和校验值。另发布四套 PeMS 的 192 张对照图与 16 份实测数组。 [Traffic 训练输入](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/emaformer-traffic-data-20261214) · [PeMS 预测与实测对照](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/emaformer-pems-reference-20261214)
+- 公开正式运行的 75 个冻结源码文件、2,582 条逐轮学习率和 480 张预测图。新增 Solar 和 Traffic 的 8 组参考值数组和 96 张对照图。附件已免登录完整校验。 [下载源码、学习率与预测图](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/emaformer-main288-artifacts-20261214)
+- 更新补充分析下载包的中文说明，整理首个 ETTh1 实验的注意力诊断结果与论文参考值。 [补充分析下载](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/emaformer-main288-supplement-20261128)
 - 整理仓库首页、中文复现报告和运行说明，集中展示 288 次主实验的验收结果、模型权重、数据和归档恢复入口。 [复现报告](复现报告.md) · [公开数据下载](docs/data-availability.md)
 - 扩充中文复现报告，说明两种权重的产生方式、下载和校验方法，加入 ETTh1 的 CPU 预测示例。原始归档部分补齐内容、权限、恢复步骤、所需空间和验收证据。 [模型权重与使用示例](复现报告.md#7-模型权重是什么怎么用) · [原始归档与恢复](复现报告.md#8-原始归档是什么怎么恢复)
 - 发布 288 次训练的实际参数、44 项已安装依赖的版本，以及 ECL 和 Weather 的 8 组实测样本与 87 张去重预测对照图。已免登录读回附件并核对 SHA-256。 [下载运行记录与预测对照资料](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/emaformer-main288-records-20261214) · [文件校验与配对说明](docs/data-availability.md#取回预测样本对应的实测值)
