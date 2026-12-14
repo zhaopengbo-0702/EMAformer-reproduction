@@ -8,19 +8,23 @@
 | ECL 用电量输入文件 | [下载用电量数据](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/emaformer-ecl-data-20261127) |
 | 576 份预测样本 | 每份包含前 16 个测试窗口的预测值，压缩包约 1.48 GB。[下载预测样本](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/emaformer-main288-predictions-20261127) |
 | 576 份模型权重 | 每次训练对应两份权重，共 52 个可单独解压的压缩包，约 87.39 GB。[模型权重发布页](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/emaformer-main288-weights-20261127)（已公开，可免登录下载） · [按数据集和随机种子查找权重](../results-summary/main288_weight_download_index.csv) |
-| Traffic 中断尝试的模型权重 | 预测长度 192、种子 2026 的第 1 次训练留下的独立附件。 [下载与校验](#traffic-中断尝试的模型权重) |
+| Traffic 中断尝试的权重和日志 | 预测长度 192、种子 2026 的第 1 次训练留下的权重、日志和资源记录。 [下载与校验](#traffic-中断尝试的模型权重) |
 | 运行记录与预测对照资料 | 288 次训练的实际参数、44 项已安装依赖的版本，以及 ECL 和 Weather 的 8 组实测样本与 87 张去重预测对照图。 [下载运行记录与预测对照资料](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/emaformer-main288-records-20261214) |
 | 补充分析 | 图 1 和图 7 的复算结果，以及首个 ETTh1 实验的训练曲线、模型嵌入和 CPU 重放。 [下载补充分析](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/emaformer-main288-supplement-20261128) |
 
-每个下载页面提供附件字节数和 SHA-256 校验值。预测样本和模型权重的压缩包内附索引，记录数据集、预测长度、随机种子和权重类型。
+上表列出的附件可免登录下载。各下载页提供附件字节数和 SHA-256 校验值。预测样本和模型权重的压缩包内附索引，记录数据集、预测长度、随机种子和权重类型。
 
-训练指标可直接用来看复现效果。模型权重是保存下来的模型参数，加载后可以做新的预测。预测样本是模型已经算好的结果，每份包含前 16 个测试窗口。完整的实验文件可按归档说明恢复。 [原始归档恢复说明](archive-recovery.md)
+训练指标可直接用来看复现效果。模型权重是保存下来的模型参数，加载后可以做新的预测。预测样本是模型已经算好的结果，每份包含前 16 个测试窗口。完整归档共 25 卷，仓库所有者登录 GitHub 后可用「EMAformer 主实验完整归档」草稿的附件和公开文件恢复。 [原始归档恢复说明](archive-recovery.md)
+
+两种权重的区别、下载校验和加载示例见中文报告。 [模型权重与 CPU 预测](../复现报告.md#7-模型权重是什么怎么用)
 
 ## Traffic 中断尝试的模型权重
 
 Traffic 在预测长度 192、随机种子 2026 时，第 1 次训练中断，留下这一份验证集最优权重。统计表和 576 份正式权重对应通过验收的训练，这组采用第 2 次尝试。
 
 `traffic-192-seed2026-attempt001-interrupted.pth` 为 319,387,142 字节，SHA-256 为 `83cb5cbeaca713d4033554c7fbf81f002d78da2b5180c7200285b4e1d3ab0ecd`。权重与校验文件均已免登录完整读回。 [下载中断权重与校验文件](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/emaformer-traffic-interrupted-checkpoint-20261214)
+
+日志包 `traffic-192-seed2026-attempt001-records.zip` 为 1,677 字节，SHA-256 为 `3b584d376a6268d588bd3eca4713eac8223777dca6e9ab8c081e435a80c07f45`，已免登录读回并核对。`train.log` 包含筛出的 67 行训练日志，`epoch_resources.json` 记录第 1 至第 3 轮的耗时和显存峰值。该次训练停在测试集评估之前。 [下载日志 ZIP](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/download/emaformer-traffic-interrupted-checkpoint-20261214/traffic-192-seed2026-attempt001-records.zip) · [下载校验文件](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/download/emaformer-traffic-interrupted-checkpoint-20261214/traffic-192-seed2026-attempt001-records.zip.sha256)
 
 ## 取回预测样本对应的实测值
 
@@ -45,7 +49,7 @@ python tools/rebuild_prediction_truth.py ETTh1 96 --output ETTh1_96_true.npy
 
 | 数据集 | 相对于 `EMAformer/dataset/` 的文件路径 | 来源和许可 |
 | --- | --- | --- |
-| ETTh1、ETTh2、ETTm1、ETTm2 | `ETT-small/ETTh1.csv`、`ETT-small/ETTh2.csv`、`ETT-small/ETTm1.csv`、`ETT-small/ETTm2.csv` | 四份文件已与原发布者逐字节哈希核对。原文件允许在保留署名和条款的前提下按 CC BY-ND 4.0 分享。数据由 ETDataset 项目发布，其作者请求引用 Zhou 等人的 Informer 论文。[四份原文件](https://github.com/zhouhaoyi/ETDataset/tree/main/ETT-small) · [原始许可](https://github.com/zhouhaoyi/ETDataset/blob/main/LICENSE) · [引用信息](https://arxiv.org/abs/2012.07436) |
+| ETTh1、ETTh2、ETTm1、ETTm2 | `ETT-small/ETTh1.csv`、`ETT-small/ETTh2.csv`、`ETT-small/ETTm1.csv`、`ETT-small/ETTm2.csv` | 四份文件已与原发布者逐字节哈希核对。原文件允许在保留署名和条款的前提下按 CC BY-ND 4.0 分享。数据由 ETDataset 项目发布，其作者请求引用 Zhou 等人的 Informer 论文。[ETT 下载与校验](#免登录下载-ett-原文件) · [原始许可](https://github.com/zhouhaoyi/ETDataset/blob/1d16c8f4f943005d613b5bc962e9eeb06058cf07/LICENSE) · [引用信息](https://arxiv.org/abs/2012.07436) |
 | ECL | `electricity/electricity.csv` | UCI 原始用电数据由 Artur Trindade 提供，采用 CC BY 4.0。LSTNet 将 2012 至 2014 年的记录转换为 321 通道的小时数据。抽查原始数据的前 12 小时，将每 15 分钟的数值向上取整后按小时求和，所得 3,852 个值均与小时文件一致。实验文件的 26,304 行测量值与 LSTNet 文件逐行相同，时间列使用基准时间标签。[UCI 原始数据与许可](https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014) · [LSTNet 数据预处理说明](https://github.com/laiguokun/multivariate-time-series-data#electricity-consumption) |
 | Solar | `Solar/solar_AL.txt` | 上述作者包提供 137 个阿拉巴马州光伏站点的 10 分钟版。全部 52,560 行数值与 LSTNet 文件一致。LSTNet 记录了美国国家可再生能源实验室的原始来源。[LSTNet 数据来源](https://github.com/laiguokun/multivariate-time-series-data#solar-energy) |
 | Traffic | `traffic/traffic.csv` | 上述作者包提供实验所用的 862 通道小时级版本。全部 17,544 行测量值与 LSTNet 文件一致，基准文件附加了时间列。LSTNet 追溯到加州交通局的道路占用率记录。[LSTNet 数据来源](https://github.com/laiguokun/multivariate-time-series-data#traffic-usage) · [Caltrans PeMS](https://pems.dot.ca.gov/) |
@@ -55,6 +59,17 @@ python tools/rebuild_prediction_truth.py ETTh1 96 --output ETTh1_96_true.npy
 论文正文及附录可从 arXiv 原地址下载。实际运行使用 Python 3.10.13、PyTorch 2.0.0 和 CUDA 11.7，依赖锁记录了 47 个包及哈希。请从各软件发布渠道按锁文件取得依赖。[论文原文](https://arxiv.org/abs/2511.08396) · [环境锁文件](../datasets/wheelhouse_linux/requirements-linux-cp310.lock) · [本次复现环境说明](../复现报告.md)
 
 Solar、Traffic 和四份 PEMS 的实验用文件可从上方作者包取得。这六份基准文件在本仓库提供来源链接，原件的再分发许可仍待确认。
+
+## 免登录下载 ETT 原文件
+
+下表提供 ETDataset 固定提交的四份 CSV。已免登录完整下载，逐一核对与实验清单的字节数和 SHA-256 一致。下载后放到 `EMAformer/dataset/ETT-small/`。 [ETDataset 数据目录](https://github.com/zhouhaoyi/ETDataset/tree/1d16c8f4f943005d613b5bc962e9eeb06058cf07/ETT-small)
+
+| 文件 | 字节数 | SHA-256 |
+| --- | ---: | --- |
+| [ETTh1.csv](https://raw.githubusercontent.com/zhouhaoyi/ETDataset/1d16c8f4f943005d613b5bc962e9eeb06058cf07/ETT-small/ETTh1.csv) | 2,589,657 | `f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066` |
+| [ETTh2.csv](https://raw.githubusercontent.com/zhouhaoyi/ETDataset/1d16c8f4f943005d613b5bc962e9eeb06058cf07/ETT-small/ETTh2.csv) | 2,417,960 | `a3dc2c597b9218c7ce1cd55eb77b283fd459a1d09d753063f944967dd6b9218b` |
+| [ETTm1.csv](https://raw.githubusercontent.com/zhouhaoyi/ETDataset/1d16c8f4f943005d613b5bc962e9eeb06058cf07/ETT-small/ETTm1.csv) | 10,360,719 | `6ce1759b1a18e3328421d5d75fadcb316c449fcd7cec32820c8dafda71986c9e` |
+| [ETTm2.csv](https://raw.githubusercontent.com/zhouhaoyi/ETDataset/1d16c8f4f943005d613b5bc962e9eeb06058cf07/ETT-small/ETTm2.csv) | 9,677,236 | `db973ca252c6410a30d0469b13d696cf919648d0f3fd588c60f03fdbdbadd1fd` |
 
 ## 免登录下载 PEMS 原文件
 
@@ -71,7 +86,7 @@ Solar、Traffic 和四份 PEMS 的实验用文件可从上方作者包取得。�
 
 下面是可查阅的其他格式。严格复现时，请使用与本实验清单的大小和 SHA-256 一致的输入。 [本实验文件校验清单](../datasets/manifest.json)
 
-- **Solar** 下载后解压 GZIP，即可取得与实验输入全部 52,560 行、137 列数值一致的文本。基准包采用不同的小数文本格式。[LSTNet 下载](https://raw.githubusercontent.com/laiguokun/multivariate-time-series-data/master/solar-energy/solar_AL.txt.gz)
-- **Traffic** 下载后解压 GZIP，即可取得与实验输入全部 17,544 行、862 列数值一致的文本。基准包中的 CSV 附加了时间列。[LSTNet 下载](https://raw.githubusercontent.com/laiguokun/multivariate-time-series-data/master/traffic/traffic.txt.gz)
-- **Monash 的 Solar 和 Traffic** 以 `.tsf` 格式发布，两个 Zenodo 页面均标注 CC BY 4.0。Solar 为 137 条 10 分钟采样序列，Traffic 为 862 条小时序列。需要复用这两个发布版本时，请引用各自的 Zenodo 记录。 [Solar 10 分钟数据](https://zenodo.org/records/4656144) · [Traffic 小时数据](https://zenodo.org/records/4656132)
+- **LSTNet Solar。** 解压 GZIP 后，全部 52,560 行、137 列测量值与实验版一致，共 7,200,720 个数值。两个版本的小数文本格式不同。 [LSTNet Solar 下载](https://raw.githubusercontent.com/laiguokun/multivariate-time-series-data/7f402f185cc2435b5e66aed13a3b560ed142e023/solar-energy/solar_AL.txt.gz)
+- **LSTNet Traffic。** 解压 GZIP 后，全部 17,544 行、862 列测量值与实验版一致，共 15,122,928 个数值。实验版 CSV 附加了时间列。 [LSTNet Traffic 下载](https://raw.githubusercontent.com/laiguokun/multivariate-time-series-data/7f402f185cc2435b5e66aed13a3b560ed142e023/traffic/traffic.txt.gz)
+- **Monash 的 Solar 和 Traffic。** 两份数据均为 `.tsf` 格式，发布页标注 CC BY 4.0。按同一行列顺序比较双精度数值，Traffic 的 15,122,928 个测量值全部一致，Solar 的最大绝对差约为 1.42 × 10⁻¹⁴。引用和许可见 Zenodo 记录。 [Solar 10 分钟数据](https://zenodo.org/records/4656144) · [Traffic 小时数据](https://zenodo.org/records/4656132)
 - **PEMS03、PEMS04、PEMS07、PEMS08** 的备用文件由 STSGCN 作者以 Parquet 格式提供。已逐项核对四份文件中的全部 59,060,448 个数值，流量及可用的占用率、速度均与本实验的 NPZ 一致。EMAformer 训练读取流量通道。STSGCN 作者对这套打包方式采用 Apache 2.0，原测量值由加州交通局 PeMS 提供。[PEMS03 下载](https://modelscope.cn/datasets/Davidham3/pems-stsgcn/resolve/master/PEMS03/PEMS03_series.parquet) · [PEMS04 下载](https://modelscope.cn/datasets/Davidham3/pems-stsgcn/resolve/master/PEMS04/PEMS04_series.parquet) · [PEMS07 下载](https://modelscope.cn/datasets/Davidham3/pems-stsgcn/resolve/master/PEMS07/PEMS07_series.parquet) · [PEMS08 下载](https://modelscope.cn/datasets/Davidham3/pems-stsgcn/resolve/master/PEMS08/PEMS08_series.parquet) · [数据来源与许可](https://modelscope.cn/datasets/Davidham3/pems-stsgcn)

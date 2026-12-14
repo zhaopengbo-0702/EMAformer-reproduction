@@ -20,17 +20,17 @@
 
 ## 公开下载实验数据
 
-复现结果、训练数值记录、运行参数、预测样本、模型权重和补充分析均可免登录下载。下载页列出 12 个数据集的来源，其中 6 份输入可在 GitHub 直接下载。 [中文数据下载说明](docs/data-availability.md)
+复现结果、训练数值记录、运行参数、预测样本、模型权重和补充分析均可免登录下载。下载页列出全部 12 个数据集的来源。本仓库直接提供 6 份输入，另附 4 份与实验原件一致的 PEMS 下载链接。 [中文数据下载说明](docs/data-availability.md)
 
-模型权重就是训练好之后保存下来的参数。想看这次预测得准不准，可以直接看结果表。要用训练好的模型跑预测，可以按数据集、预测长度和随机种子下载对应权重。 [按条件查找权重](results-summary/main288_weight_download_index.csv)
+模型权重就是训练好之后保存下来的参数。想看这次预测得准不准，可以直接看结果表。要用训练好的模型跑预测，可以按数据集、预测长度和随机种子下载对应权重。 [两种权重的区别和 CPU 示例](复现报告.md#7-模型权重是什么怎么用) · [按条件查找权重](results-summary/main288_weight_download_index.csv)
 
-补充包包含 288 次训练的实际参数，以及 ECL 和 Weather 的实测样本和预测对照图。 [下载运行记录与预测对照资料](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/emaformer-main288-records-20261214)
+补充包包含 288 次训练的实际参数，以及 ECL 和 Weather 的实测样本和预测对照图。Traffic 第 1 次中断训练的权重和日志也可单独下载。 [下载运行记录与预测对照资料](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/emaformer-main288-records-20261214) · [Traffic 中断记录](docs/data-availability.md#traffic-中断尝试的模型权重)
 
 ## 恢复原始实验归档
 
 原始实验归档用于恢复当时的实验文件，共 25 卷、约 94.59 GB。它保留了权重、带实测值的预测样本、详细日志、环境依赖和运行记录。
 
-25 卷的恢复索引及所需文件已上传。含平台运行记录和第三方原件的补包由仓库所有者从草稿下载，恢复工具也会读取公开的权重和预测样本。 [原始归档恢复说明](docs/archive-recovery.md) · [GitHub 验收记录](https://github.com/zhaopengbo-0702/EMAformer-reproduction/actions/runs/49222846201)
+2026-12-14 14:46:30（北京时间），GitHub 已从草稿附件和公开文件重建全部 25 卷，每卷的大小和 SHA-256 均与原件一致。完整归档的恢复入口是 GitHub 发布页上的「EMAformer 主实验完整归档」草稿，需以仓库所有者身份登录。草稿保留平台运行记录和再分发许可待确认的第三方原件。 [原始归档包含什么](复现报告.md#8-原始归档是什么怎么恢复) · [分卷恢复命令](docs/archive-recovery.md) · [GitHub 验收记录](https://github.com/zhaopengbo-0702/EMAformer-reproduction/actions/runs/49222846201)
 
 ## 重新运行实验
 

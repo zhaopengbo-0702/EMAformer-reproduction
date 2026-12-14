@@ -2,7 +2,7 @@
 
 主实验共 288 次训练。复现报告和逐种子指标可以直接查看。需要使用训练好的模型时，可按数据集、预测长度和随机种子下载对应权重。 [复现报告](../复现报告.md) · [逐种子指标](../results-summary/main288_per_seed_metrics.csv) · [中文数据下载说明](data-availability.md)
 
-原始归档用于恢复当时的实验文件。平台运行记录、部分第三方文件及恢复索引由仓库所有者从 GitHub 草稿获取。2026-12-14 已上传覆盖 25 卷的完整索引及所需附件，并启动逐卷读回验收。 [归档草稿（需登录）](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/untagged-cdc84517e84231fb16f5) · [GitHub 验收记录](https://github.com/zhaopengbo-0702/EMAformer-reproduction/actions/runs/49222846201)
+原始归档用于恢复当时的实验文件。2026-12-14 14:46:30（北京时间），GitHub 从草稿附件和公开文件逐卷重建全部 25 卷，共 94,589,265,920 字节，每卷的大小和 SHA-256 均与原始导出清单一致。仓库所有者登录后可从「EMAformer 主实验完整归档」草稿取得恢复索引、原始分片和补包。草稿保留平台运行记录和再分发许可待确认的第三方原件。 [GitHub 发布页](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases) · [GitHub 验收记录](https://github.com/zhaopengbo-0702/EMAformer-reproduction/actions/runs/49222846201)
 
 运行参数、依赖版本和部分数据集的实测样本可直接从公开补充包取得。 [运行记录与实测样本](data-availability.md#取回预测样本对应的实测值)
 
@@ -15,21 +15,22 @@
 | 第 1–11 卷 | 从草稿读取 `.part001`、`.part002` 等原始分片，按索引顺序拼回 TAR。实际分片边界以索引为准。 |
 | 第 12–25 卷 | 恢复工具用公开权重、预测样本和草稿中的压缩补包重建原卷，逐卷核对原始大小和 SHA-256。[公开数据下载](data-availability.md) |
 
-这三个草稿附件标识本次归档。SHA-256 是文件内容的校验值，可以用 `Get-FileHash` 核对下载的文件。
+恢复归档需要下面三份附件。草稿另保留了 2026-11-26 本地验收版复现报告。可以用 PowerShell 的 `Get-FileHash` 核对各附件的 SHA-256。
 
-| 附件 | SHA-256 |
-| --- | --- |
-| `export_manifest_fd048a8b7e4559ab.json` | `fd048a8b7e4559ab847210e36e9af55250824aa99cd1fb3869f7f3cff84c7d0b` |
-| `hybrid_index_15f984b63f5d212e.json` | `15f984b63f5d212e3b272c6a019bc9f8e88d3d0b697ea23cdf2a03b687e36567` |
-| `emaformer-owner-restore-c626153d72e264ea.zip` | `c626153d72e264ea8e035375da6335f78da20887d785fec7b64811aeb10da364` |
+| 附件 | 用途 | SHA-256 |
+| --- | --- | --- |
+| `export_manifest_fd048a8b7e4559ab.json` | 核对原始导出文件 | `fd048a8b7e4559ab847210e36e9af55250824aa99cd1fb3869f7f3cff84c7d0b` |
+| `hybrid_index_15f984b63f5d212e.json` | 指明各卷的恢复来源 | `15f984b63f5d212e3b272c6a019bc9f8e88d3d0b697ea23cdf2a03b687e36567` |
+| `emaformer-owner-restore-b3c29b60e098254b.zip` | 恢复工具和中文指南 | `b3c29b60e098254b650f7b859d5a7d49ce4d6fe4c63435f7a6bda03419e20287` |
+| `emaformer-reproduction-report-20261126-227e997e08a95482.md` | 历史复现报告原件 | `227e997e08a954820261c042e1c03163e67dacd3cfcc765e4a5758de268bb696` |
 
-新版工具包修正了中文指南中的导出清单文件名，恢复程序和依赖与 GitHub 验收使用的 `emaformer-owner-restore-b48bb48a333e8269.zip` 一致。
+新版工具包更新了中文指南中的发布页入口和导出清单文件名，恢复程序和依赖与 GitHub 验收使用的 `emaformer-owner-restore-b48bb48a333e8269.zip` 一致。
 
 ## 从 GitHub 验证分卷
 
 ### 按合并索引恢复
 
-用仓库所有者的 GitHub 账号打开草稿，下载并解压上表中的恢复工具。准备 Python 3.9 或更新版本，以及带 Git Credential Manager 的 Git。终端首次登录时可运行 `git credential-manager github login --browser`，在打开的页面选择仓库所有者账号。
+登录仓库所有者的 GitHub 账号，在发布页打开「EMAformer 主实验完整归档」草稿。下载并解压上表中的恢复工具。准备 Python 3.9 或更新版本，以及带 Git Credential Manager 的 Git。终端首次登录时可运行 `git credential-manager github login --browser`，在打开的页面选择仓库所有者账号。
 
 在恢复工具所在目录打开 PowerShell。下列命令从 GitHub 逐卷读回数据，把通过校验的 TAR 写入 `restored-archives`。完整保存 TAR 需要约 88.09 GiB，解包还需另外预留空间。
 
@@ -58,7 +59,7 @@ python -X utf8 .\emaformer_hybrid_archive.py --index-asset $index --destination 
 
 ## 恢复与校验
 
-全量验收从 GitHub 逐卷读取和重建 TAR，核对原始字节数和 SHA-256。回执的 `verified_volumes` 应列全 25 卷，`complete` 应为 `true`，索引摘要应与上表一致。
+本次 GitHub 验收回执列出了 25 卷，`complete` 为 `true`，索引摘要与上表一致。手动恢复时也可以用回执核对这一组字段。 [GitHub 验收记录](https://github.com/zhaopengbo-0702/EMAformer-reproduction/actions/runs/49222846201)
 
 将恢复的 TAR 和草稿的导出清单放在同一个 `restored-archives` 目录，清单保存为 `export_manifest.json`。从公开仓库根目录运行下面的命令，先核对卷和卷内文件，再解包到新目录。
 
