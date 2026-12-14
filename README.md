@@ -2,7 +2,7 @@
 
 本仓库记录 EMAformer 在多变量时间序列预测上的主实验复现。共完成并验收 **288 次训练**，覆盖 12 个数据集、每个数据集 4 种预测长度、每组 6 个随机种子。每次训练保留两份模型权重，共 576 份。消融实验、模型迁移和独立基线重训暂缓。
 
-[更新记录](CHANGELOG.md)
+[更新记录](CHANGELOG.md) · [暂缓分支清单](docs/deferred-experiments.md)
 
 ## 查看复现结果
 
@@ -28,11 +28,11 @@
 
 原始实验归档用于恢复当时的实验文件，共 25 卷、约 94.59 GB。它保留了权重、带实测值的预测样本、详细日志、环境依赖和运行记录。
 
-归档包含平台运行记录和来源条款尚未确认的第三方文件。仓库所有者登录后可从 GitHub 草稿恢复。已上传的范围以备份索引和回读记录为准。 [归档草稿](https://github.com/zhaopengbo-0702/EMAformer-reproduction/releases/tag/untagged-cdc84517e84231fb16f5) · [下载与恢复说明](docs/archive-recovery.md)
+25 卷的恢复索引及所需文件已上传。含平台运行记录和第三方原件的补包由仓库所有者从草稿下载，恢复工具也会读取公开的权重和预测样本。 [原始归档恢复说明](docs/archive-recovery.md) · [GitHub 验收记录](https://github.com/zhaopengbo-0702/EMAformer-reproduction/actions/runs/49222846201)
 
 ## 重新运行实验
 
 - 运行步骤、参数和单卡设置见[复现脚本说明](reproduction/README.md)。主实验使用[运行清单](reproduction/manifest_paper_owned.json)中的多变量预测组 `multivariate_forecasting`。
 - 数据下载源、文件校验值和划分方式见[数据清单](datasets/manifest.json)。
-- 本次实验使用 Linux x86_64、Python 3.10、PyTorch 2.0.0 和 CUDA 11.7。[依赖版本及校验清单](datasets/wheelhouse_linux/requirements-linux-cp310.lock)
+- 本次实验使用 Linux x86_64、Python 3.10.13、PyTorch 2.0.0+cu117 和 CUDA 11.7。[依赖版本及校验清单](datasets/wheelhouse_linux/requirements-linux-cp310.lock)
 - 原作者代码固定于提交 `b8f37c0c7d089e7263bbaeb681672a94f5afe233`。[原作者项目中文说明](EMAformer/README.md) · [MIT 许可原文](UPSTREAM-LICENSE) · [第三方许可说明](THIRD_PARTY_NOTICES.md)

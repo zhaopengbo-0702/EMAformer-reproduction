@@ -2,11 +2,16 @@
 
 这里记录 EMAformer 复现仓库的主要变化。日期均为北京时间。
 
+## 2026-12-14
+
+- 上传覆盖 25 卷的完整恢复索引及补包，并启动 GitHub 整卷回读验收。恢复工具使用草稿分片、压缩补包和公开的权重、预测样本重建原卷。 [原始归档恢复说明](docs/archive-recovery.md) · [GitHub 验收记录](https://github.com/zhaopengbo-0702/EMAformer-reproduction/actions/runs/49222846201)
+- 新增中文暂缓分支清单，列明扩展实验、比较基线和待补的分析证据。 [暂缓分支清单](docs/deferred-experiments.md)
+
 ## 2026-12-06
 
 - 新增按主实验划分重建预测样本实测值的脚本。选择随机种子 2023，逐项核对 12 个数据集、每个数据集 4 种预测长度和两种权重对应的 96 份样本，重建值均与原始记录一致。[重建步骤](docs/data-availability.md#取回预测样本对应的实测值)
 - 修正四个 PEMS 数据集的测试划分起点与窗口数统计，和训练时采用的划分一致。
-- 补充[中文数据下载说明](docs/data-availability.md)和[原始归档恢复说明](docs/archive-recovery.md)，收录存档校验与解包工具。
+- 补充中文数据下载说明，收录归档校验与解包工具。[数据下载说明](docs/data-availability.md)
 
 ## 2026-12-01
 
